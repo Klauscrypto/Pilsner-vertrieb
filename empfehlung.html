@@ -7,7 +7,8 @@
 <link rel="icon" type="image/png" href="/logo-icon.png">
 <!-- Ziel des QR-Codes im Beratungsprotokoll (PV-Beratung, seit 17.11.2026).
      ?c=<Code> = Anfang der Kunden-id dessen, der empfohlen hat – kein Name in der Adresse.
-     Die Anfrage geht wie das Startseiten-Formular an crm.pilsner-vertrieb.de/api/eingang. -->
+     Die Anfrage geht an SolarCalc (solar-calc.de/api/eingang, Eingangskorb „Pilsner Vertrieb“), seit 16.12.2026;
+     vorher an das inzwischen abgeschaltete Pilsner-CRM. Als text/plain geschickt = einfache Anfrage ohne Preflight. -->
 <meta name="robots" content="noindex, nofollow">
 <style>
 @font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -75,7 +76,7 @@ footer { color:var(--ink-2); font-size:13px; padding:32px 0 40px; }
 <script>
 (function(){
   var f = document.getElementById('anfrage'), m = f.querySelector('.meldung'), geladen = Date.now();
-  var ZIEL = 'https://crm.pilsner-vertrieb.de/api/eingang';
+  var ZIEL = 'https://solar-calc.de/api/eingang';
   var code = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 12);
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -85,10 +86,10 @@ footer { color:var(--ink-2); font-size:13px; padding:32px 0 40px; }
     if (!d.einwilligung) { m.textContent = 'Bitte der Speicherung Ihrer Angaben zustimmen.'; m.classList.add('fehler'); return; }
     var text = [d.empfohlen_von ? 'Empfohlen von: ' + d.empfohlen_von : '', d.nachricht || ''].filter(Boolean).join('\n');
     var body = { vorname: d.vorname, nachname: d.nachname, telefon: d.telefon, email: d.email, plz: d.plz, interesse: d.interesse,
-      nachricht: text, firma: d.firma, einwilligung: d.einwilligung, geladen: geladen,
+      nachricht: text, firma: d.firma, einwilligung: !!d.einwilligung, geladen: geladen, code: code,
       seite: 'Empfehlung' + (code ? ' (Code ' + code + ')' : '') };
     var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Wird gesendet …';
-    fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw (j.error || 0); }); })
       .then(function(){ f.reset(); m.textContent = 'Danke! Wir melden uns bei Ihnen.'; m.classList.add('ok'); })
       .catch(function(e){ m.textContent = (typeof e === 'string' ? e + ' ' : 'Das hat leider nicht geklappt. ') + 'Sie erreichen uns auch telefonisch: 0991 40227560.'; m.classList.add('fehler'); })
