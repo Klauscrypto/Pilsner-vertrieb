@@ -71,7 +71,7 @@ footer { color:var(--ink-2); font-size:13px; padding:32px 0 40px; }
     <div class="voll"><button type="submit">Rückruf anfordern</button></div>
     <p class="meldung voll" role="status" aria-live="polite"></p>
   </form>
-  <footer>© 2026 Pilsner Vertriebs GmbH · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Telefon <a href="tel:+4999140227560">0991 40227560</a></footer>
+  <footer>© 2026 Pilsner Vertriebs GmbH · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · Telefon <a href="tel:+4999129093491">0991 29093491</a></footer>
 </main>
 <script>
 (function(){
@@ -92,7 +92,7 @@ footer { color:var(--ink-2); font-size:13px; padding:32px 0 40px; }
     fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw (j.error || 0); }); })
       .then(function(){ f.reset(); m.textContent = 'Danke! Wir melden uns bei Ihnen.'; m.classList.add('ok'); })
-      .catch(function(e){ m.textContent = (typeof e === 'string' ? e + ' ' : 'Das hat leider nicht geklappt. ') + 'Sie erreichen uns auch telefonisch: 0991 40227560.'; m.classList.add('fehler'); })
+      .catch(function(e){ m.textContent = (typeof e === 'string' ? e + ' ' : 'Das hat leider nicht geklappt. ') + 'Sie erreichen uns auch telefonisch: 0991 29093491.'; m.classList.add('fehler'); })
       .finally(function(){ b.disabled = false; b.textContent = 'Rückruf anfordern'; });
   });
 })();
